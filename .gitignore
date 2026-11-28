@@ -33,3 +33,6 @@ output/
 # Input and output
 input/
 output/
+
+# Claude Code
+.claude/
