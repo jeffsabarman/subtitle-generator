@@ -1,3 +1,6 @@
+from src.corrections import correct_word
+
+
 # def group_words(
 #     transcript: dict,
 #     max_chars: int = 42,
@@ -67,7 +70,10 @@ def group_words(
     max_duration: float = 1.8,
     pause_threshold: float = 0.4,
 ):
-    words = transcript.get("word_segments", [])
+    words = [
+        {**word, "word": correct_word(word["word"])}
+        for word in transcript.get("word_segments", [])
+    ]
 
     subtitles = []
     current_words = []
